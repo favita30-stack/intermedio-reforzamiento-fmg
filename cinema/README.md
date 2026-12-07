@@ -9,7 +9,7 @@ Proyecto desarrollado en Django y PostgreSQL para el Reforzamiento N.º 01 (Mód
 
 ## Instalación y ejecución
 1. Clonar el repositorio:
-   `git clone https://github.com/favita30-stack/intermedio-reforzamiento-fmg.git`
+   `git clone https://github.com/favita30-stack/intermedio-reforzamiento-npp.git
 2. Crear y activar el entorno virtual:
    `python -m venv venv_faviola_maguina`
    `.\venv_faviola_maguina\Scripts\Activate.ps1`
