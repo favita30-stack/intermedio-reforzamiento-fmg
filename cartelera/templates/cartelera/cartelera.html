@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema App - Cartelera</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <!-- Navbar de Bootstrap -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{% url 'cartelera' %}">Cinema App</a>
+            <div class="navbar-nav">
+                <a class="nav-link active" href="{% url 'cartelera' %}">Cartelera</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main class="container my-5 flex-grow-1">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Cartelera de Cine</h1>
+            <span class="badge bg-primary fs-6">Total de películas: {{ peliculas|length }}</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-striped table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>#</th>
+                        <th>Título</th>
+                        <th>Género</th>
+                        <th>Duración (min)</th>
+                        <th>Clasificación</th>
+                        <th>Tipo de duración</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pelicula in peliculas %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td>{{ pelicula.titulo }}</td>
+                            <td>{{ pelicula.genero }}</td>
+                            <td>{{ pelicula.duracion }} min</td>
+                            <td>{{ pelicula.clasificacion }}</td>
+                            <td>
+                                {% if pelicula.duracion > 120 %}
+                                    <span class="badge bg-warning text-dark">Extendida</span>
+                                {% else %}
+                                    <span class="badge bg-info text-dark">Estándar</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted py-4">
+                                No hay películas disponibles
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="table-secondary">
+                        <td colspan="6" class="text-end fw-bold">
+                            Cantidad total de películas en cartelera: {{ peliculas|length }}
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+
+    <!-- Footer solicitado -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <p class="mb-1 fw-bold">Cinema App</p>
+            <p class="mb-1">Desarrollado por: Faviola Maguinaa</p>
+            <small class="text-secondary">2026-Todos los derechos reservados.</small>
+        </div>
+    </footer>
+
+</body>
+</html>
