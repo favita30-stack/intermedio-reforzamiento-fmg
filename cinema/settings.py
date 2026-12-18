@@ -28,7 +28,6 @@ DEBUG = True
 ALLOWED_HOSTS = []
 
 
-# Application definition
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -37,10 +36,11 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # Aplicaciones del sistema de cine
+  # Aplicaciones del sistema de cine
     'cartelera',
     'programacion',
     'ventas',
+    'cine',
 ]
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',

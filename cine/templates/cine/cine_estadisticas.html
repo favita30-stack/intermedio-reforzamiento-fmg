@@ -1,0 +1,23 @@
+{% extends 'cartelera/cartelera.html' %}
+
+{% block content %}
+    <h1 class="h3 fw-bold mb-4">Estadísticas del cine</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Indicador</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Cantidad total de películas</td><td>{{ peliculas.total }}</td></tr>
+                <tr><td>Duración promedio (min)</td><td>{{ peliculas.promedio|floatformat:1 }}</td></tr>
+                <tr><td>Duración mínima (min)</td><td>{{ peliculas.minima }}</td></tr>
+                <tr><td>Duración máxima (min)</td><td>{{ peliculas.maxima }}</td></tr>
+                <tr><td>Cantidad total de funciones</td><td>{{ funciones.total }}</td></tr>
+                <tr><td>Precio promedio de las funciones</td><td>S/ {{ funciones.precio_promedio|floatformat:2 }}</td></tr>
+                <tr><td>Cantidad total de entradas</td><td>{{ total_entradas }}</td></tr>
+                <tr><td>Total de unidades de snacks comprados</td><td>{{ total_snacks }}</td></tr>
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'cartelera/cartelera.html' %}
+
+{% block content %}
+    <h1 class="h3 fw-bold mb-4">Películas por duración</h1>
+
+    <h3 class="h5">Corta duración (menos de 90 min) <span class="badge bg-primary">{{ total_cortas }}</span></h3>
+    <div class="table-responsive mb-5">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Título</th><th>Género</th><th>Duración (min)</th></tr>
+            </thead>
+            <tbody>
+                {% for p in cortas %}
+                <tr><td>{{ p.titulo }}</td><td>{{ p.genero }}</td><td>{{ p.duracion }}</td></tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center text-muted">No hay películas de corta duración.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="h5">Duración media (90 a 120 min) <span class="badge bg-primary">{{ total_medias }}</span></h3>
+    <div class="table-responsive mb-5">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Título</th><th>Género</th><th>Duración (min)</th></tr>
+            </thead>
+            <tbody>
+                {% for p in medias %}
+                <tr><td>{{ p.titulo }}</td><td>{{ p.genero }}</td><td>{{ p.duracion }}</td></tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center text-muted">No hay películas de duración media.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <h3 class="h5">Larga duración (más de 120 min) <span class="badge bg-primary">{{ total_largas }}</span></h3>
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr><th>Título</th><th>Género</th><th>Duración (min)</th></tr>
+            </thead>
+            <tbody>
+                {% for p in largas %}
+                <tr><td>{{ p.titulo }}</td><td>{{ p.genero }}</td><td>{{ p.duracion }}</td></tr>
+                {% empty %}
+                <tr><td colspan="3" class="text-center text-muted">No hay películas de larga duración.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends 'cartelera/cartelera.html' %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0">{{ titulo }}</h1>
+        <span class="badge bg-primary fs-6">Total de funciones: {{ total }}</span>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>Película</th>
+                    <th>Sala</th>
+                    <th>Fecha y hora</th>
+                    <th>Precio</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in funciones %}
+                <tr>
+                    <td>{{ f.pelicula.titulo }}</td>
+                    <td>{{ f.sala.nombre }}</td>
+                    <td>{{ f.fecha_hora|date:"d/m/Y H:i" }}</td>
+                    <td>S/ {{ f.precio }}</td>
+                    <td>{{ f.estado }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">No hay funciones en esta categoría.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

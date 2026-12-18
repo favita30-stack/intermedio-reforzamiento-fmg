@@ -12,14 +12,20 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand fw-bold" href="{% url 'cartelera' %}">Cinema App</a>
-            <div class="navbar-nav">
+            <div class="navbar-nav flex-row flex-wrap gap-3">
                 <a class="nav-link active" href="{% url 'cartelera' %}">Cartelera</a>
+                <a class="nav-link" href="{% url 'peliculas_por_duracion' %}">Por duración</a>
+                <a class="nav-link" href="{% url 'cine_estadisticas' %}">Estadísticas</a>
+                <a class="nav-link" href="{% url 'funciones_economicas' %}">Económicas</a>
+                <a class="nav-link" href="{% url 'funciones_premium' %}">Premium</a>
+                <a class="nav-link" href="{% url 'funciones_no_disponibles' %}">No disponibles</a>
             </div>
         </div>
     </nav>
 
     <!-- Contenido principal -->
     <main class="container my-5 flex-grow-1">
+    {% block content %}
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h1 class="h3 mb-0">Cartelera de Cine</h1>
             <span class="badge bg-primary fs-6">Total de películas: {{ peliculas|length }}</span>
@@ -70,6 +76,7 @@
                 </tfoot>
             </table>
         </div>
+    {% endblock %}
     </main>
 
     <!-- Footer solicitado -->
