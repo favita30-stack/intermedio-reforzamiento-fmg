@@ -1,0 +1,17 @@
+{% extends 'cartelera/cartelera.html' %}
+
+{% block content %}
+    <h1 class="h3 fw-bold mb-4">Detalle de película</h1>
+
+    <table class="table table-bordered mb-4">
+        <tbody>
+            <tr><th class="table-light w-25">Título:</th><td>{{ pelicula.titulo }}</td></tr>
+            <tr><th class="table-light">Género:</th><td>{{ pelicula.genero }}</td></tr>
+            <tr><th class="table-light">Duración:</th><td>{{ pelicula.duracion }} min</td></tr>
+            <tr><th class="table-light">Clasificación:</th><td>{{ pelicula.clasificacion }}</td></tr>
+        </tbody>
+    </table>
+
+    <a href="{% url 'pelicula_update' pelicula.pk %}" class="btn btn-warning">Editar</a>
+    <a href="{% url 'pelicula_list' %}" class="btn btn-outline-secondary">Volver al listado</a>
+{% endblock %}

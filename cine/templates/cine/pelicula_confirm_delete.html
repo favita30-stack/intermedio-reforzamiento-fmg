@@ -1,0 +1,15 @@
+{% extends 'cartelera/cartelera.html' %}
+
+{% block content %}
+    <h1 class="h3 fw-bold mb-4">Eliminar película</h1>
+
+    <div class="alert alert-danger">
+        ¿Seguro que deseas eliminar <strong>{{ pelicula.titulo }}</strong>? Esta acción no se puede deshacer.
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+        <a href="{% url 'pelicula_list' %}" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+{% endblock %}
